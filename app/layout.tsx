@@ -1,16 +1,22 @@
-// app/layout.tsx
-// import Navbar from "@/components/Navbar";
-
-import Navbar from "./(commonRoute)/_component/shared/Navbar/Navbar";
-
+import { Geist, Geist_Mono, Inter } from "next/font/google";
+import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
 import { ReactNode } from "react";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+
+const fontMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+});
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html>
-      <body>
-        <Navbar />
-        <main>{children}</main>
+    <html suppressHydrationWarning>
+      <body className={`${inter.variable} ${fontMono.variable}`}>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
